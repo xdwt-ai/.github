@@ -1,26 +1,44 @@
+<div align="center">
+
 # Xingdongweitu AI (`xdwt-ai`)
 
-**Open-source Living Ontology, W3C RDF/SPARQL/SHACL graph database & causal AI infrastructure.**
+**Open-source W3C knowledge graph infrastructure and Living Ontology foundations — built by [Xingdongweitu (星动维图)](https://www.xingdongweitu.com).**
 
-星动维图开源组织：聚焦活态本体（Living Ontology）、W3C 语义网标准（RDF 1.2 / SPARQL 1.2 / SHACL 1.2）图数据库与通用因果推理基础设施。
+[![Website](https://img.shields.io/badge/website-xingdongweitu.com-1f6feb.svg)](https://www.xingdongweitu.com)
+[![Container](https://img.shields.io/badge/container-quay.io%2Fxingdongweitu%2Frena-3f7fba.svg)](https://quay.io/repository/xingdongweitu/rena)
+[![License](https://img.shields.io/badge/OSS%20license-Apache--2.0-blue.svg)](https://github.com/xdwt-ai/rena/blob/main/LICENSE)
+
+</div>
 
 ---
 
-## Repositories & Status
+## Open-Source Flagship
 
-- **`rena`** *(upcoming — Clean Genesis publication in progress)*: Rust-native graph database & Living Ontology core (`Apache-2.0`).
-- **Container Registry (OSS)**: [`quay.io/organization/xingdongweitu`](https://quay.io/organization/xingdongweitu) (dedicated exclusively to open-source images).
+### [`xdwt-ai/rena`](https://github.com/xdwt-ai/rena)
+
+A Rust-native **W3C RDF 1.2 / SPARQL 1.2 / SHACL 1.2** graph database and **Living Ontology** foundation, licensed under **Apache-2.0** with **no core, RAM, or graph-size limits on single-node deployments**.
+
+- **Full W3C 1.1 & 1.2 conformance** in one kernel (RDF 1.2, SPARQL 1.1/1.2, SHACL 1.1/1.2 + Rules, SPARQL 1.2 RL, OWL EL/QL/RL)
+- **Tiered `fmt v8` persistent storage** with CBO, vectorized SIMD morsel execution, WAL group commit, and offline bounded-memory `bulk-load`
+- **Unified `/v1/*` + OpenAPI 3.1 + Streamable HTTP `/mcp` gateway** with optional Fuseki compatibility (`--compat-fuseki=false`)
+- **Official OSS container image**: [`quay.io/xingdongweitu/rena`](https://quay.io/repository/xingdongweitu/rena)
+
+## Production Products Built by Xingdongweitu (星动维图)
+
+- **[TianQuan (天权)](https://tianquan.xingdongweitu.com)** — Our flagship AI narrative and living-world creation platform, built on `rena`'s Living Ontology engine and W3C graph foundation.
+- **[SoundStone (响石)](https://soundstone.xingdongweitu.com)** — Companion product within the Xingdongweitu creative AI ecosystem.
+- Explore more production and community uses in [`rena/docs/SHOWCASE.md`](https://github.com/xdwt-ai/rena/blob/main/docs/SHOWCASE.md).
 
 ## Community & Governance
 
-All public repositories under `xdwt-ai` inherit these organization-wide standards:
+Shared Code of Conduct, Security Policy, Contribution Guidelines, and Issue/PR templates live in [`xdwt-ai/.github`](https://github.com/xdwt-ai/.github).
 
-- [Contributing Guide](https://github.com/xdwt-ai/.github/blob/main/CONTRIBUTING.md) — branch naming, Squash PRs, DCO (`Signed-off-by`), and RFC process.
-- [Code of Conduct](https://github.com/xdwt-ai/.github/blob/main/CODE_OF_CONDUCT.md) — Contributor Covenant v2.1.
-- [Security Policy](https://github.com/xdwt-ai/.github/blob/main/SECURITY.md) — private vulnerability reporting and disclosure SLA.
-- [Support](https://github.com/xdwt-ai/.github/blob/main/SUPPORT.md) — community vs. commercial support channels.
+Public design proposals for `rena` are discussed openly via the [Community RFC process](https://github.com/xdwt-ai/rena/blob/main/docs/rfcs/README.md).
 
-## Links
+---
 
-- Website: <https://www.xingdongweitu.com>
-- Contact: `support@xingdongweitu.com`
+<div align="center">
+
+**[星动维图官网](https://www.xingdongweitu.com)** · **[TianQuan（天权）](https://tianquan.xingdongweitu.com)** · **[SoundStone（响石）](https://soundstone.xingdongweitu.com)** · **[rena 开源仓库](https://github.com/xdwt-ai/rena)**
+
+</div>
