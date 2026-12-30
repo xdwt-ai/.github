@@ -1,0 +1,9 @@
+{
+  "name": "Rust CI",
+  "description": "Standard rustfmt, clippy (-D warnings), and workspace test workflow for xdwt-ai Rust repositories.",
+  "iconName": "terminal",
+  "categories": [
+    "Rust",
+    "Continuous Integration"
+  ]
+}

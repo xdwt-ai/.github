@@ -1,0 +1,31 @@
+name: RFC Proposal
+description: Propose an architecture, public API, protocol, or storage format change
+title: "rfc: "
+labels: ["rfc"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Scope
+      description: Why does this change require an RFC rather than a direct PR?
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design Overview
+      description: High-level design, invariants, and trade-offs. (Draft markdown under docs/rfcs/ in a follow-up PR.)
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility & Migration Impact
+      description: Breaking changes, upgrade path, and rollback considerations.
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Verification Strategy
+      description: Required unit, integration, conformance, or benchmark evidence.

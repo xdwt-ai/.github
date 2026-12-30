@@ -1,0 +1,9 @@
+{
+  "name": "Governance PR Check",
+  "description": "Checks branch naming whitelist, Conventional Commit PR title with issue ID, DCO Signed-off-by, and basic secret patterns.",
+  "iconName": "shield",
+  "categories": [
+    "Governance",
+    "Continuous Integration"
+  ]
+}

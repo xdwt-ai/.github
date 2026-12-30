@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Report)
+    url: https://github.com/xdwt-ai/.github/blob/main/SECURITY.md
+    about: Please report security issues privately. Do not open public issues for vulnerabilities.
+  - name: Official Website & Enterprise Contact
+    url: https://www.xingdongweitu.com
+    about: Commercial support, enterprise licensing, and product inquiries.

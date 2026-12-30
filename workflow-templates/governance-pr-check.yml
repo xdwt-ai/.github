@@ -1,0 +1,60 @@
+name: Governance PR Check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  governance:
+    name: Branch, Title, DCO & Secret Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate branch name and PR title
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+          BRANCH_RE='^(feat|fix|chore|docs|refactor|hotfix|exp)/[a-z0-9]+(?:-[a-z0-9]+)*-[1-9][0-9]*$'
+          if [[ ! "$HEAD_REF" =~ $BRANCH_RE ]]; then
+            echo "ERROR: branch '$HEAD_REF' does not match $BRANCH_RE"
+            exit 1
+          fi
+          TITLE_RE='^(feat|fix|chore|docs|refactor|hotfix|exp|rfc)(\([a-z0-9._-]+\))?: .+ \(#[1-9][0-9]*\)$'
+          if [[ ! "$PR_TITLE" =~ $TITLE_RE ]]; then
+            echo "ERROR: PR title '$PR_TITLE' must match '<type>(<scope>): <summary> (#<issue>)'"
+            exit 1
+          fi
+
+      - name: Validate DCO Signed-off-by trailer
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          for sha in $(git rev-list "${BASE_SHA}..${HEAD_SHA}"); do
+            if ! git log -1 --format=%B "$sha" | grep -qE '^Signed-off-by: .+ <.+@.+>$'; then
+              echo "ERROR: commit $sha is missing a valid 'Signed-off-by: Name <email>' trailer (use git commit -s)"
+              exit 1
+            fi
+          done
+
+      - name: Basic secret pattern scan on PR diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          ADDED=$(git diff --unified=0 "${BASE_SHA}..${HEAD_SHA}" | grep -E '^\+[^+]' || true)
+          if echo "$ADDED" | grep -qE '(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)'; then
+            echo "ERROR: potential secret or private key detected in added lines"
+            exit 1
+          fi
