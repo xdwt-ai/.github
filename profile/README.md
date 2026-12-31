@@ -2,7 +2,7 @@
 
 # Xingdongweitu AI (`xdwt-ai`)
 
-**Open-source W3C knowledge graph infrastructure and Living Ontology foundations — built by [Xingdongweitu (星动位图)](https://www.xingdongweitu.com).**
+**AI-Native Ontology Database & Open-Source W3C-Native Living Ontology (Palantir-style operational ontology) — built by [Xingdongweitu (星动位图)](https://www.xingdongweitu.com).**
 
 [![Website](https://img.shields.io/badge/website-xingdongweitu.com-1f6feb.svg)](https://www.xingdongweitu.com)
 [![Container](https://img.shields.io/badge/container-quay.io%2Fxingdongweitu%2Frena-3f7fba.svg)](https://quay.io/repository/xingdongweitu/rena)
@@ -16,7 +16,7 @@
 
 ### [`xdwt-ai/rena`](https://github.com/xdwt-ai/rena)
 
-A Rust-native **W3C RDF 1.2 / SPARQL 1.2 / SHACL 1.2** graph database and **Living Ontology** foundation, licensed under **Apache-2.0** with **no core, RAM, or graph-size limits on single-node deployments**.
+A Rust-native **AI-Native Ontology Database** and **Open-Source W3C-Native Living Ontology (Palantir-style operational ontology)** — turning semantic knowledge into a live, governed, computable world model for AI Agents, GraphRAG, and operational decisions, licensed under **Apache-2.0** with **no core, RAM, or graph-size limits on single-node deployments**.
 
 - **W3C 1.1 (Stable REC) & W3C 1.2 Drafts (Experimental)** in one kernel — *W3C 1.2 specs and Living Ontology are experimental and subject to breaking changes*
 - **Tiered `fmt v8` persistent storage** with CBO, vectorized SIMD morsel execution, WAL group commit, and offline bounded-memory `bulk-load`
