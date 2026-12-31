@@ -6,9 +6,28 @@ Thank you for contributing to Xingdongweitu AI open-source projects! Every contr
 
 ---
 
-## 1. Issue-First & Branch Naming
+## 1. Strict Fork-First Workflow & Branch Naming
 
-Every pull request must reference an open issue (`Closes #<issue>`). Only the following branch patterns are allowed:
+Every contribution — from **both external community contributors and organization maintainers** — is submitted via a **personal fork**, keeping `xdwt-ai/*` upstream repositories clean with only `main` and `release/*` branches.
+
+```bash
+# 1. Fork the target repository (e.g. xdwt-ai/rena) to your personal account
+# 2. Clone your fork and add upstream
+git clone https://github.com/<your-user>/rena.git
+cd rena
+git remote add upstream https://github.com/xdwt-ai/rena.git
+git fetch upstream main
+
+# 3. Create a topic branch from upstream/main
+git checkout -b fix/<topic>-<issue> upstream/main
+
+# 4. Commit with DCO sign-off and push ONLY to your fork
+git commit -s -m "fix(scope): concise summary (#<issue>)"
+git push -u origin fix/<topic>-<issue>
+# 5. Open a cross-repository PR against xdwt-ai/rena:main referencing Closes #<issue>
+```
+
+Every pull request must reference an open issue (`Closes #<issue>`). Branch patterns:
 
 | Type | Pattern | Example |
 | --- | --- | --- |
@@ -18,7 +37,7 @@ Every pull request must reference an open issue (`Closes #<issue>`). Only the fo
 | Release maintenance | `release/<major>.<minor>` | `release/0.13` |
 | Exploration | `exp/<kebab-topic>-<issueId>` | `exp/vector-index-99` |
 
-Validation regex:
+Validation regex (enforced on same-repository branches; **strongly recommended but non-blocking for external fork PRs**, while Conventional PR titles, DCO `Signed-off-by`, and secret scanning remain mandatory for every PR):
 
 ```regex
 ^(feat|fix|chore|docs|refactor|hotfix|exp)/[a-z0-9]+(?:-[a-z0-9]+)*-[1-9][0-9]*$
